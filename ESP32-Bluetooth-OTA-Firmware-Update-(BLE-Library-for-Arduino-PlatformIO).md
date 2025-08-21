@@ -1,4 +1,6 @@
-Welcome to the bluetooth_ota_firmware_update wiki!
+This library enables ESP32 Bluetooth OTA (Over-the-Air) firmware updates using BLE (Bluetooth Low Energy). It allows developers to update ESP32 firmware wirelessly from mobile apps or other BLE devices, without needing USB connections.
+
+👉 [View the full source code on GitHub](https://github.com/Raghav117/bluetooth_ota_firmware_update)
 
 # How it Works 🚀
 
@@ -29,9 +31,8 @@ If you’re working on IoT projects, robotics, or consumer electronics, Bluetoot
 - Search for: BLE OTA Update
 - Select Latest Version
 - Click Install
+<img width="830" height="260" alt="Screenshot 2025-08-21 at 3 22 40 PM" src="https://github.com/user-attachments/assets/ad58ed92-fb4b-4d56-8a0d-f111dbd88461" />
 
-
-![Arduino Library Manager](https://dev-to-uploads.s3.amazonaws.com/uploads/articles/017iuavsj6o4d8s24mlz.png)
 Arduino Library Manager
 
 🖥️ How to Use
