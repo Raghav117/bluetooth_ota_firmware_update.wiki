@@ -1,76 +1,77 @@
-This library enables ESP32 Bluetooth OTA (Over-the-Air) firmware updates using BLE (Bluetooth Low Energy). It allows developers to update ESP32 firmware wirelessly from mobile apps or other BLE devices, without needing USB connections.
+<html><head></head><body><h1>ESP32 BLE OTA Library for Arduino &amp; PlatformIO</h1>
+<p>This library enables <strong>ESP32 Bluetooth OTA firmware updates</strong> using <strong>BLE (Bluetooth Low Energy)</strong>. Developers can wirelessly update ESP32 firmware from mobile apps or BLE devices, ideal for <strong>Arduino</strong> and <strong>PlatformIO</strong> projects without USB or Wi-Fi.</p>
+<p><a href="https://github.com/Raghav117/bluetooth_ota_firmware_update">View the full source code on GitHub</a></p>
+<h2>Table of Contents</h2>
+<ul>
+<li><a href="#why-bluetooth-ota-for-esp32">Why Bluetooth OTA?</a></li>
+<li><a href="#installation">Installation</a></li>
+<li><a href="#how-to-use">How to Use</a><ul>
+<li><a href="#basic-setup">Basic Setup</a></li>
+<li><a href="#callbacks">Callbacks</a></li>
+<li><a href="#example-workflow">Example Workflow</a></li>
+</ul>
+</li>
+<li><a href="#writing-a-cross-platform-ota-client">Writing a Cross-Platform OTA Client</a></li>
+<li><a href="#troubleshooting">Troubleshooting</a></li>
+<li><a href="#faq">FAQ</a></li>
+<li><a href="#use-cases">Use Cases</a></li>
+<li><a href="#changelog">Changelog</a></li>
+<li><a href="#further-reading">Further Reading</a></li>
+<li><a href="#contributing">Contributing</a></li>
+</ul>
+<h2>Why Bluetooth OTA for ESP32? 🚀</h2>
+<p>Updating firmware on ESP32 devices can be challenging, especially for boards deployed in the field without USB or Wi-Fi access. This <strong>Arduino-compatible BLE OTA library</strong> simplifies wireless firmware updates via Bluetooth, making it ideal for <strong>ESP32 OTA tutorials</strong> and IoT projects.</p>
+<p><strong>Key Features</strong>:</p>
+<ul>
+<li>✅ <strong>No Wi-Fi Required</strong>: Works in offline environments, perfect for remote devices.</li>
+<li>✅ <strong>Simple Integration</strong>: Add OTA with a few lines of code in Arduino IDE or PlatformIO.</li>
+<li>✅ <strong>Configurable UUIDs</strong>: Customize Bluetooth service and characteristic UUIDs.</li>
+<li>✅ <strong>Cross-Platform</strong>: Supports Android, iOS, and desktop BLE clients.</li>
+<li>✅ <strong>Secure &amp; Reliable</strong>: Ensures data integrity with progress monitoring and error recovery.</li>
+</ul>
+<p>Whether you're building IoT devices, robotics, or consumer electronics, this library enables seamless <strong>Bluetooth firmware updates for Arduino</strong> and PlatformIO.</p>
+<h2>Installation 📦</h2>
+<p>Install the library via the <strong>Arduino Library Manager</strong>:</p>
+<ol>
+<li>Open Arduino IDE.</li>
+<li>Go to <strong>Tools &gt; Manage Libraries</strong>.</li>
+<li>Search for <strong>BLE OTA Update</strong>.</li>
+<li>Select the latest version and click <strong>Install</strong>.</li>
+</ol>
+<p>For PlatformIO, add to your <code>platformio.ini</code>:</p>
+<pre><code class="language-ini">lib_deps = Raghav117/bluetooth_ota_firmware_update
+</code></pre>
+<p><img src="https://github.com/user-attachments/assets/ad58ed92-fb4b-4d56-8a0d-f111dbd88461" alt="Arduino Library Manager showing BLE OTA Update library installation" title="Arduino Library Manager screenshot"></p>
+<h2>How to Use 🖥️</h2>
+<p>This section provides a <strong>Bluetooth firmware update Arduino</strong> example to get started with the library.</p>
+<h3>Basic Setup</h3>
+<p>Include the library and define custom UUIDs for the BLE service and characteristics:</p>
+<pre><code class="language-cpp">#include &lt;BLEOtaUpdate.h&gt;
 
-👉 [View the full source code on GitHub](https://github.com/Raghav117/bluetooth_ota_firmware_update)
+const char* CUSTOM_SERVICE_UUID = "12345678-1234-1234-1234-123456789ABC";
+const char* CUSTOM_OTA_CHAR_UUID = "87654321-4321-4321-4321-CBA987654321";
+const char* CUSTOM_COMMAND_CHAR_UUID = "11111111-2222-3333-4444-555555555555";
+const char* CUSTOM_STATUS_CHAR_UUID = "AAAAAAAA-BBBB-CCCC-DDDD-EEEEEEEEEEEE";
 
-# How it Works 🚀
-
-Updating firmware on ESP32 devices can often be tricky — especially when your boards are deployed in the field or don’t have easy USB access. Traditionally, most developers rely on Wi-Fi-based OTA updates, but what if your project doesn’t always have Wi-Fi?
-
-That’s where my new library comes in:
-**👉 BLE OTA UPDATE — (Over-The-Air) Firmware Update**
-
-This Arduino-compatible library allows you to upload new firmware wirelessly via Bluetooth, making updates simple, reliable, and flexible.
-
-**🔧 Why Bluetooth OTA for ESP32?**
-
-    ✅ No Wi-Fi required — works even in offline environments.
-    ✅ Simple integration — just a few lines of code in Arduino IDE.
-    ✅ Configurable UUIDs — you can customize the Bluetooth service/characteristic.
-    ✅ Cross-platform — works with Android, iOS, and desktop BLE clients.
-    ✅ Secure & Reliable — ensures data transfer integrity during firmware upload.
-
-
-
-If you’re working on IoT projects, robotics, or consumer electronics, Bluetooth OTA makes firmware updates accessible even without network access.
-📦 Library → ESP32 Bluetooth OTA Update
-📚 Examples → All Examples Here
-📦 Installation
-
-**You can install the library directly from the Arduino Library Manager:**    
-
-- Open Arduino IDE
-- Go to Tools > Manage Libraries
-- Search for: BLE OTA Update
-- Select Latest Version
-- Click Install
-<img width="830" height="260" alt="Screenshot 2025-08-21 at 3 22 40 PM" src="https://github.com/user-attachments/assets/ad58ed92-fb4b-4d56-8a0d-f111dbd88461" />
-
-Arduino Library Manager
-
-🖥️ How to Use
-Here’s a minimal example to get started:
-
-```
-#include <BLEOtaUpdate.h>
-const char* CUSTOM_SERVICE_UUID = "12345678-1234-1234-1234-123456789ABC"; 
-const char* CUSTOM_OTA_CHAR_UUID = "87654321-4321-4321-4321-CBA987654321"; 
-const char* CUSTOM_COMMAND_CHAR_UUID = "11111111-2222-3333-4444-555555555555"; 
-const char* CUSTOM_STATUS_CHAR_UUID = "AAAAAAAA-BBBB-CCCC-DDDD-EEEEEEEEEEEE"; // Create BLE OTA instance with custom UUIDs BLEOtaUpdate bleOta(CUSTOM_SERVICE_UUID, CUSTOM_OTA_CHAR_UUID, CUSTOM_COMMAND_CHAR_UUID, CUSTOM_STATUS_CHAR_UUID);
+BLEOtaUpdate bleOta(CUSTOM_SERVICE_UUID, CUSTOM_OTA_CHAR_UUID, CUSTOM_COMMAND_CHAR_UUID, CUSTOM_STATUS_CHAR_UUID);
 const int LED_PIN = 2;
-```
-
-Create an object bleOta to manage OTA over Bluetooth.
-Define an LED pin to give feedback.
-
-📌 What each UUID does:
-**1. CUSTOM_SERVICE_UUID**
-👉 This is the main service UUID that groups all OTA-related characteristics. Think of it as a container for OTA operations.
-
-**2. CUSTOM_OTA_CHAR_UUID**
-👉 This characteristic is dedicated to firmware transfer. The new firmware binary is sent in chunks to this UUID.
-
-**3. CUSTOM_COMMAND_CHAR_UUID**
-👉 This characteristic handles general commands (other than firmware update). For example, you can send control instructions or configuration commands through it.
-
-**4. CUSTOM_STATUS_CHAR_UUID**
-👉 This characteristic is used for sending responses back from the ESP32. Whether it’s an OTA status update or an acknowledgment for a command, this is where the ESP32 replies.
-
-```
-void setup() {
+</code></pre>
+<ul>
+<li><strong>What UUIDs Do</strong>:<ul>
+<li><strong>CUSTOM_SERVICE_UUID</strong>: Groups all OTA-related characteristics (like a container).</li>
+<li><strong>CUSTOM_OTA_CHAR_UUID</strong>: Handles firmware binary transfer in chunks.</li>
+<li><strong>CUSTOM_COMMAND_CHAR_UUID</strong>: Sends non-OTA commands (e.g., "LED_ON").</li>
+<li><strong>CUSTOM_STATUS_CHAR_UUID</strong>: Reports OTA progress and status (e.g., "COMPLETED").</li>
+</ul>
+</li>
+</ul>
+<h3>Callbacks</h3>
+<p>Set up callbacks to monitor OTA progress, status, commands, and connections:</p>
+<pre><code class="language-cpp">void setup() {
   Serial.begin(115200);
   pinMode(LED_PIN, OUTPUT);
 
-  // Set up callbacks
+  // Set callbacks
   bleOta.setOtaProgressCallback(onOtaProgress);
   bleOta.setOtaStatusCallback(onOtaStatus);
   bleOta.setCommandCallback(onCommand);
@@ -78,50 +79,28 @@ void setup() {
 
   // Start OTA service
   bleOta.begin("ESP32-OTA-Device");
-
   Serial.println("Ready for OTA update via Bluetooth!");
 }
-```
 
-    Serial.begin(115200); → starts serial communication.
-    pinMode(LED_PIN, OUTPUT); → LED is set for output (you can blink it during OTA)
-
-```
 void onOtaProgress(int progress) {
   Serial.printf("OTA Progress: %d%%\n", progress);
+  // Example: Blink LED based on progress
+  digitalWrite(LED_PIN, progress % 2);
 }
 
-bleOta.setOtaProgressCallback(onOtaProgress);
-```
-
-👉 This is called whenever firmware is being uploaded.
-
-    The library will repeatedly call your onOtaProgress function with percentage (0–100).
-    Example: update progress bar in app, blink LED according to progress, etc.
-
-```
 void onOtaStatus(OtaStatus status) {
   if (status == OTA_COMPLETED) {
     Serial.println("OTA Update Finished!");
-    digitalWrite(LED_PIN, HIGH);  // Turn LED ON
-  }
-  else if (status == OTA_FAILED) {
+    digitalWrite(LED_PIN, HIGH);
+  } else if (status == OTA_FAILED) {
     Serial.println("OTA Update Failed!");
-    digitalWrite(LED_PIN, LOW);   // Turn LED OFF
+    digitalWrite(LED_PIN, LOW);
   }
 }
 
-bleOta.setOtaStatusCallback(onOtaStatus);
-```
-
-👉 This is called when OTA status changes. Example statuses: STARTED, COMPLETED, FAILED.
-
-
-```
 void onCommand(String cmd) {
   Serial.print("Received Command: ");
   Serial.println(cmd);
-
   if (cmd == "LED_ON") {
     digitalWrite(LED_PIN, HIGH);
   } else if (cmd == "LED_OFF") {
@@ -129,217 +108,152 @@ void onCommand(String cmd) {
   }
 }
 
-bleOta.setCommandCallback(onCommand);`
-```
-
-👉 This is called when the ESP32 receives a custom command via Bluetooth.
-
-    Your library probably exposes a Command Characteristic UUID separate from the OTA firmware UUID.
-    This allows the mobile app (or PC) to send custom data/commands like "LED_ON", "RESET", "GET_INFO" etc.
-
-```
 void onConnection(bool connected) {
-  if (connected) {
-    Serial.println("Device connected!");
-  } else {
-    Serial.println("Device disconnected!");
-  }
+  Serial.println(connected ? "Device connected!" : "Device disconnected!");
+}
+</code></pre>
+<ul>
+<li><strong>Callbacks Explained</strong>:<ul>
+<li><code>onOtaProgress</code>: Tracks firmware upload progress (0–100%).</li>
+<li><code>onOtaStatus</code>: Reports OTA status (e.g., STARTED, COMPLETED, FAILED).</li>
+<li><code>onCommand</code>: Handles custom commands (e.g., control an LED or motor).</li>
+<li><code>onConnection</code>: Logs BLE connection/disconnection events.</li>
+</ul>
+</li>
+</ul>
+<h3>Example Workflow</h3>
+<p>Here’s a minimal example to blink an LED during OTA:</p>
+<pre><code class="language-cpp">#include &lt;BLEOtaUpdate.h&gt;
+
+const char* CUSTOM_SERVICE_UUID = "12345678-1234-1234-1234-123456789ABC";
+const char* CUSTOM_OTA_CHAR_UUID = "87654321-4321-4321-4321-CBA987654321";
+const char* CUSTOM_COMMAND_CHAR_UUID = "11111111-2222-3333-4444-555555555555";
+const char* CUSTOM_STATUS_CHAR_UUID = "AAAAAAAA-BBBB-CCCC-DDDD-EEEEEEEEEEEE";
+
+BLEOtaUpdate bleOta(CUSTOM_SERVICE_UUID, CUSTOM_OTA_CHAR_UUID, CUSTOM_COMMAND_CHAR_UUID, CUSTOM_STATUS_CHAR_UUID);
+const int LED_PIN = 2;
+
+void setup() {
+  Serial.begin(115200);
+  pinMode(LED_PIN, OUTPUT);
+  bleOta.setOtaStatusCallback([](OtaStatus status) {
+    Serial.println(status == OTA_COMPLETED ? "OTA Success!" : "OTA Failed!");
+    digitalWrite(LED_PIN, status == OTA_COMPLETED ? HIGH : LOW);
+  });
+  bleOta.begin("ESP32-OTA-Device");
 }
 
-bleOta.setConnectionCallback(onConnection);
-```
-
-👉 Called when a device connects or disconnects.
-Useful for logging or enabling/disabling some functionality.
-
-👉 More examples (minimal, advanced, UUID customization) → Examples Folder
-
-**📱 Writing a Cross-Platform OTA Client**
-**🔑 Step 0: Define UUIDs**
-
-Every BLE service and characteristic is identified by a UUID. Make sure these match on ESP32 firmware and your mobile app.
-
-```
-SERVICE_UUID        = "12345678-1234-5678-9ABC-DEF012345678"   // OTA Service
-OTA_CHAR_UUID       = "87654321-4321-8765-CBA9-FEDCBA987654"   // Firmware transfer
-COMMAND_CHAR_UUID   = "11111111-2222-3333-4444-555555555555"   // Non-OTA commands
-STATUS_CHAR_UUID    = "AAAAAAAA-BBBB-CCCC-DDDD-EEEEEEEEEEEE"   // Progress/notifications// Scan for device exposing our OTA Service UUID
-```
-
-**📶 Step 1: Enable Bluetooth & Permissions**
-
-```
-enableBluetooth()
-requestPermissions()
-```
-
-**🔍 Step 2: Scan for OTA-enabled Device**
-
-```
-startScan(filterByService: SERVICE_UUID)
-device = userSelectsDeviceFromResults() //👉 Only devices advertising your OTA Service UUID will show up.
-```
-
-**🔗 Step 3: Select the device and connect**
-
-```
-connect(device, timeout=15s)
-requestMtu(device, 247)   // max packets → 512
-```
-
-**📡 Step 4: Discover Services & Characteristics**
-
-```
-service = getPrimaryService(device, SERVICE_UUID)
-otaChar = getCharacteristic(service, OTA_CHAR_UUID)
-cmdChar = getCharacteristic(service, COMMAND_CHAR_UUID)     
-stsChar = getCharacteristic(service, STATUS_CHAR_UUID)
-//👉 OTA = firmware transfer, Command = extra instructions, Status = progress updates.
-```
-
-**📂 Step 5: User Selects Firmware File**
-
-```
-firmware = pickFile(extensions=[".bin"])
-if (!firmware) abort("No firmware selected")
-//👉 Always let the user pick a valid .bin firmware file.
-```
-
-**📦 Step 6: Compute Chunk Size**
-
-```
-chunkSize = (currentMtu(device) > 0 ? currentMtu(device) : 23) - 3
-//👉 BLE packets have limits; firmware is split into smaller chunks.
-```
-
-**🚀 Step 7: Start OTA Transfer**
-
-```
-await writeWithoutResponse(otaChar, utf8.encode("OPEN"))
-await writeWithoutResponse(
-  otaChar,
-  (ByteData(4)..setUint32(0, _firmwareData!.length, Endian.little)).buffer.asUint8List(),
+void loop() {
+  // No code needed in loop; OTA is handled by the library
+}
+</code></pre>
+<p>More examples (minimal, advanced, UUID customization) are in the <a href="https://github.com/Raghav117/bluetooth_ota_firmware_update/tree/main/examples">Examples Folder</a>.</p>
+<h2>Writing a Cross-Platform OTA Client 📱</h2>
+<p>This section explains how to create a BLE client (e.g., a mobile app) to update ESP32 firmware. <strong>MTU</strong> (Maximum Transmission Unit) is the maximum data size per BLE packet, and <strong>chunk size</strong> splits the firmware for transfer.</p>
+<h3>Step 0: Define UUIDs</h3>
+<p>Ensure the client uses the same UUIDs as the ESP32 firmware:</p>
+<pre><code class="language-javascript">const SERVICE_UUID = "12345678-1234-5678-9ABC-DEF012345678"; // OTA Service
+const OTA_CHAR_UUID = "87654321-4321-8765-CBA9-FEDCBA987654"; // Firmware transfer
+const COMMAND_CHAR_UUID = "11111111-2222-3333-4444-555555555555"; // Non-OTA commands
+const STATUS_CHAR_UUID = "AAAAAAAA-BBBB-CCCC-DDDD-EEEEEEEEEEEE"; // Progress/notifications
+</code></pre>
+<h3>Step 1: Enable Bluetooth &amp; Permissions</h3>
+<pre><code class="language-javascript">enableBluetooth();
+requestPermissions();
+</code></pre>
+<h3>Step 2: Scan for OTA-Enabled Device</h3>
+<pre><code class="language-javascript">startScan({ services: [SERVICE_UUID] });
+const device = await userSelectsDeviceFromResults(); // Only OTA devices appear
+</code></pre>
+<h3>Step 3: Connect to the Device</h3>
+<pre><code class="language-javascript">await device.connect({ timeout: 15000 });
+await device.requestMtu(247); // Max packet size
+</code></pre>
+<h3>Step 4: Discover Services &amp; Characteristics</h3>
+<pre><code class="language-javascript">const service = await device.getPrimaryService(SERVICE_UUID);
+const otaChar = await service.getCharacteristic(OTA_CHAR_UUID);
+const cmdChar = await service.getCharacteristic(COMMAND_CHAR_UUID);
+const stsChar = await service.getCharacteristic(STATUS_CHAR_UUID);
+</code></pre>
+<h3>Step 5: Select Firmware File</h3>
+<pre><code class="language-javascript">const firmware = await pickFile({ extensions: [".bin"] });
+if (!firmware) throw new Error("No firmware selected");
+</code></pre>
+<h3>Step 6: Compute Chunk Size</h3>
+<pre><code class="language-javascript">const chunkSize = (device.currentMtu &gt; 0 ? device.currentMtu : 23) - 3;
+</code></pre>
+<h3>Step 7: Start OTA Transfer</h3>
+<pre><code class="language-javascript">await otaChar.writeWithoutResponse(new TextEncoder().encode("OPEN"));
+await otaChar.writeWithoutResponse(
+  new DataView(new ArrayBuffer(4)).setUint32(0, firmware.length, false).buffer
 );
-```
-//👉 First, tell ESP32 to prepare for OTA and share the firmware file size.
+</code></pre>
+<h3>Step 8: Send Firmware in Chunks</h3>
+<pre><code class="language-javascript">for (const chunk of splitArray(firmware.bytes, chunkSize)) {
+  await otaChar.writeWithoutResponse(chunk);
+  await new Promise(resolve =&gt; setTimeout(resolve, 25)); // Avoid overflow
+}
+await otaChar.writeWithResponse(new TextEncoder().encode("DONE"));
+</code></pre>
+<h3>Bonus: Sending Non-OTA Commands</h3>
+<p>Send custom commands via the Command Characteristic:</p>
+<pre><code class="language-javascript">await cmdChar.writeWithoutResponse(new TextEncoder().encode("LED_ON"));
+await cmdChar.writeWithoutResponse(new TextEncoder().encode("SPEED_80"));
+</code></pre>
+<p><strong>Summary</strong>:</p>
+<ul>
+<li>Scan, connect, and discover services.</li>
+<li>Select and split firmware into chunks for OTA.</li>
+<li>Confirm completion and disconnect.</li>
+<li>Use the Command Characteristic for device control (e.g., toggle LEDs, adjust motor speed).</li>
+</ul>
+<p>See a full OTA client example in the <a href="https://github.com/Raghav117/bluetooth_ota_firmware_update/tree/main/examples">GitHub repository</a>.</p>
+<h2>Troubleshooting 🛠️</h2>
 
-**📤 Step 8: Send Firmware in Chunks and Done**
-
-```
-// Send firmware data in chunks
-for (final chunk in split(firmware.bytes, chunkSize)) {
-  await writeWithoutResponse(otaChar, chunk);
-  await Future.delayed(const Duration(milliseconds: 25)); // 20–30 ms
-}  // avoid overflow & allow flash writes
-
-// Send DONE
-await writeWithResponse(otaChar, utf8.encode("DONE"));
-//👉 Tell ESP32 the transfer is complete.
-```
-
-**Bonus: Sending Non-OTA Commands**
-
-You can interact send custom instructions via the Command Characteristic:
-
-```
-writeWithoutResponse(cmdChar, utf8.encode("LED_ON"))
-writeWithoutResponse(cmdChar, utf8.encode("SPEED_80"))
-//👉 This way, ESP32 is not only updatable but also remotely controllable.
-```
-
-**
-
-```
-✅ In summary:
-```
-**
-
-    
-
-- Scan → Connect → Discover services
--     Pick firmware → Split into chunks → Send OTA
--     Confirm completion → Disconnect
-
-Besides firmware updates, you can also use the Command Characteristic to send simple instructions from your client to the ESP32. For example, you might send commands like turn on or turn off the motor, toggle LED, or get some cool stuff.
-
-This allows you to extend the same OTA framework for general device control without writing a separate Bluetooth service.
-
-🔗 For a working example of an OTA Client implementation, check out the [GitHub repository](https://github.com/Raghav117/bluetooth_ota_firmware_update/tree/main/examples)
-
-**_🏁 Conclusion_**
-
-Over-the-Air (OTA) firmware updates are a game-changer for IoT development. Instead of juggling USB cables or worrying about physical access to your ESP32, you can now update devices wirelessly over Bluetooth with just a few lines of code.
-
-> This library simplifies the entire process by:
-
-    Offering a ready-to-use OTA service and characteristic
-    Allowing you to configure UUIDs for flexibility
-    Supporting command-based communication in addition to OTA updates
-
-Whether you’re building a smart gadget, a robotics project, or a consumer product, Bluetooth OTA ensures your devices stay up-to-date, secure, and future-proof.
-
-👉 You can try it today using the example client from the GitHub repo
-
-##     I’d love to hear your thoughts! Feedback, suggestions, and pull requests are always welcome — feel free to open an issue or contribute directly on [GitHub](https://github.com/Raghav117/bluetooth_ota_firmware_update)
+Issue | Possible Cause | Solution
+-- | -- | --
+OTA stuck at 0% | MTU not negotiated | Request MTU=247 in the client app.
+OTA fails midway | Chunk delay too short | Add a 20–30ms delay between packets.
+Device not visible | Advertising not started | Call bleOta.begin("DeviceName") in setup().
+Firmware upload fails | Wrong UUIDs | Ensure client UUIDs match firmware UUIDs.
 
 
-## 🛠️ Troubleshooting
-
-| Issue | Possible Cause | Solution |
-|-------|----------------|----------|
-| OTA stuck at 0% | MTU not negotiated properly | Make sure to request MTU = 247 in client app |
-| OTA fails midway | Chunk delay too short | Add a small delay (20–30ms) between packets |
-| Device not visible in scan | Advertising not started | Call `bleOta.begin("DeviceName")` in `setup()` |
-| Firmware upload fails | Wrong UUIDs | Ensure client UUIDs match firmware UUIDs |
-
-
-## 📖 Further Reading
-- [Dev.to introduction](https://dev.to/raghav_garg_4b50a27930fe3/introducing-esp32-bluetooth-ota-firmware-update-library-64f)  
-- [Medium article](https://medium.com/@RaghavG1999/introducing-esp32-bluetooth-ota-firmware-update-library-89cec9b31d45)  
-- [Hashnode blog](https://bleotaupdate.hashnode.dev/introducing-esp32-bluetooth-ota-firmware-update-library)  
-
-
-## ❓ FAQ
-Q1: How do I update ESP32 firmware over Bluetooth?
-A: Use the BLE OTA Update library. Connect your ESP32 to a BLE client (mobile or desktop), select the .bin firmware file, and the library will transfer it in chunks to the OTA partition. After completion, the ESP32 reboots with the new firmware.
-
-Q2: Can I use this library with Arduino IDE?
-A: Yes! The library is fully compatible with Arduino IDE. Install it via Arduino Library Manager, include it in your sketch, and follow the setup and callback examples to start OTA updates.
-
-Q3: Does it work with PlatformIO?
-A: Absolutely. You can include the library in your platformio.ini project, and the same BLE OTA workflow applies—scan, connect, and transfer firmware chunks to your ESP32.
-
-Q4: Can I send commands to my ESP32 during OTA?
-A: Yes. The library includes a Command Characteristic UUID that allows you to send custom instructions (like LED_ON, RESET, or motor speed changes) while the OTA service runs.
-
-Q5: Is Wi-Fi required for firmware updates?
-A: No. BLE OTA works entirely over Bluetooth, making it ideal for offline or field-deployed ESP32 devices without internet access.
-
-Q6: What devices can act as BLE clients?
-A: Android, iOS, and desktop BLE clients can initiate OTA updates. Ensure the client app supports sending firmware chunks to the ESP32’s OTA characteristic.
-
-## 💡 Use Cases / Real-World Applications
-
-**IoT Devices**
-
-Update firmware on smart home devices, sensors, or wearables without needing USB access or Wi-Fi connectivity.
-
-**Robotics Projects**
-
-Easily push new firmware to robots in labs or classrooms over Bluetooth, allowing quick testing and iterative development.
-
-**Consumer Electronics Prototypes**
-
-For gadgets in development or field-testing, you can update firmware wirelessly without disassembling devices.
-
-**Field-Deployable ESP32 Devices**
-
-Devices installed in remote locations (industrial sensors, monitoring equipment) can receive OTA updates via BLE, even offline.
-
-**Educational Projects & Demos**
-
-Perfect for teaching students about OTA, BLE communication, and firmware management on ESP32 boards.
-
-**Command-Control Enabled Devices**
-
-Use the Command Characteristic to send instructions like turning on LEDs, toggling motors, or changing device parameters while OTA runs.
+<p>Refer to the <a href="https://docs.espressif.com/projects/esp-idf/en/latest/esp32/api-reference/bluetooth/index.html">Espressif BLE Documentation</a> for advanced troubleshooting.</p>
+<h2>FAQ ❓</h2>
+<p><strong>Q1: How do I update ESP32 firmware over Bluetooth?</strong><br>A: Use this library to connect your ESP32 to a BLE client, select a <code>.bin</code> firmware file, and transfer it in chunks to the OTA partition. The ESP32 reboots with the new firmware.</p>
+<p><strong>Q2: Is it compatible with Arduino IDE?</strong><br>A: Yes! Install via Arduino Library Manager and follow the example code.</p>
+<p><strong>Q3: Does it work with PlatformIO?</strong><br>A: Absolutely. Include the library in <code>platformio.ini</code> and use the same OTA workflow.</p>
+<p><strong>Q4: Can I send commands during OTA?</strong><br>A: Yes, the Command Characteristic allows sending instructions like “LED_ON” or “RESET.”</p>
+<p><strong>Q5: Is Wi-Fi required?</strong><br>A: No, BLE OTA works over Bluetooth, ideal for offline ESP32 devices.</p>
+<p><strong>Q6: What devices can act as BLE clients?</strong><br>A: Android, iOS, and desktop BLE clients. Ensure the client supports firmware chunk transfer.</p>
+<h2>Use Cases / Real-World Applications 💡</h2>
+<ul>
+<li><strong>IoT Devices</strong>: Update smart home devices or sensors without USB or Wi-Fi.</li>
+<li><strong>Robotics Projects</strong>: Push firmware to robots for iterative development.</li>
+<li><strong>Consumer Electronics</strong>: Update prototypes wirelessly during field testing.</li>
+<li><strong>Field-Deployed Devices</strong>: Manage remote sensors or monitoring equipment.</li>
+<li><strong>Educational Projects</strong>: Teach OTA and BLE concepts with ESP32 boards.</li>
+<li><strong>Command-Control Devices</strong>: Send instructions (e.g., toggle LEDs, adjust parameters) alongside OTA.</li>
+</ul>
+<h2>Changelog 📜</h2>
+<ul>
+<li><strong>v1.0.0 (2025-08-01)</strong>: Initial release with BLE OTA support, custom UUIDs, and example client.</li>
+<li><strong>v1.1.0 (2025-08-15)</strong>: Added progress monitoring and error recovery enhancements.</li>
+</ul>
+<p>Check the <a href="https://github.com/Raghav117/bluetooth_ota_firmware_update/releases">Releases</a> for the latest updates.</p>
+<h2>Further Reading 📖</h2>
+<ul>
+<li><a href="https://dev.to/raghav_garg_4b50a27930fe3/introducing-esp32-bluetooth-ota-firmware-update-library-64f">Dev.to: Introducing ESP32 Bluetooth OTA Library</a></li>
+<li><a href="https://medium.com/@RaghavG1999/introducing-esp32-bluetooth-ota-firmware-update-library-89cec9b31d45">Medium: ESP32 BLE OTA Tutorial</a></li>
+<li><a href="https://bleotaupdate.hashnode.dev/introducing-esp32-bluetooth-ota-firmware-update-library">Hashnode: Bluetooth OTA for ESP32</a></li>
+<li><a href="https://www.arduino.cc/en/Reference/ArduinoBLE">Arduino BLE Guide</a></li>
+<li><a href="https://docs.platformio.org/en/latest/">PlatformIO Documentation</a></li>
+</ul>
+<h2>Contributing 🤝</h2>
+<p>Feedback, suggestions, and pull requests are welcome! To contribute:</p>
+<ol>
+<li>Open an issue on <a href="https://github.com/Raghav117/bluetooth_ota_firmware_update/issues">GitHub</a>.</li>
+<li>Join the discussion on <a href="https://x.com/search?q=ESP32%20BLE%20OTA">X</a> or Arduino/PlatformIO forums.</li>
+<li>Submit a pull request with your improvements.</li>
+</ol>
+<p>Thank you for helping improve this <strong>ESP32 OTA library</strong>!</p></body></html>ESP32 BLE OTA Library for Arduino & PlatformIO
